@@ -1,0 +1,6 @@
+* About this Text Editor and COrrector program
+#+STARTUP: contents hidestars
+#+TITLE: TECO
+
+Revisiting the past.
+For example. See the THANKS file more about the origin its people.
