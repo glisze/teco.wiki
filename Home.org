@@ -3,4 +3,4 @@
 #+TITLE: TECO
 
 Revisiting the past.
-For example. See the THANKS file more about the origin its people.
+For example. See the THANKS file about origins, and people.
