@@ -91,8 +91,8 @@ The next candidate for a focus is the branch
 [[https://github.com/glisze/teco/tree/feature/0013/teco-macros]].
 The aim here is to verify what works and what needs attention.
 This tree has tests that use the teco program that now has its base on the
-[[http://ppa.launchpad.net/glisze/ppa0][ppa:glisze/ppa0]]
-personal project archive.
+[[http://ppa.launchpad.net/~glisze/+archive/ubuntu/ppa0/+packages][ppa:glisze/ppa0]]
+package archive.
 
 Locally I use the guix teco package; verification of the '''(here teco)''' guix
 package definition that is on the
