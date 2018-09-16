@@ -88,11 +88,10 @@ Your branch is up to date with 'origin/stage/0016/deb'.
 #+END_SRC
 ** What now
 The next candidate for a focus is the branch
-[[https://github.com/glisze/teco/tree/feature/0013/teco-macros]].
-The aim here is to verify what works and what needs attention.
-This tree has tests that use the teco program that now has its base on the
-[[http://ppa.launchpad.net/glisze/ppa0/][ppa:glisze/ppa0]]
-package archive.
+[[https://github.com/glisze/teco/commits/feature/0013/teco-macros][feature/0013/teco-macros]].
+The aim here is to show what works and what needs attention.
+This tree has tests that use the teco program in the
+[[http://ppa.launchpad.net/glisze/ppa0/ubuntu][ppa:glisze/ppa0]] package archive.
 
 Locally I use the guix teco package; verification of the '''(here teco)''' guix
 package definition that is on the
