@@ -5,14 +5,14 @@
 One indicator of the current state of work is the following list of branches
 and the output of '''git describe'''. Below is the command that gathers relevant
 information from each branch.
-#+BEGIN_SRC sh git-branch-stautus.sh
+#+BEGIN_SRC sh 129/git-branch-stautus.sh
 for x in $( git branch | sed s,^[*] *,, );
 do
  echo -e "$( git checkout $x |& sed -e s,^S.*ch ,, )\n  $( git describe )\n";
 done
 #+END_SRC
 And here is the output from the above shell script.
-#+BEGIN_SRC txt git-branch-stautus.txt
+#+BEGIN_SRC txt 129/git-branch-stautus.txt
 
 'a104'
 Your branch is up to date with 'origin/a104'.

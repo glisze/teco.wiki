@@ -1,0 +1,60 @@
+Script started on 2018-09-17 08:47:24+01:00
+gunter@s70 /home/share/t/0020/github/glisze/teco.wiki$ teco Branches-today.org
+(B)0[?1049h[1;47r[m[4l[H[J*[?1l>[?1l>[?1l>256,1ez$$[2d*[?1l>[?1l>[?1l>ht$$[3d* Current branches of development[4d#+STARTUP: contents hidestars[5d#+TITLE: TECO work review[6d[7dOne indicator of the current state of work is the following list of branches[8dand the output of '''git describe'''. Below is the command that gathers relevant[9dinformation from each branch.[10d#+BEGIN_SRC sh git-branch-stautus.sh[11dfor x in $( git branch | sed s,^[*] *,, );[12ddo[13d echo -e "$( git checkout $x |& sed -e s,^S.*ch ,, )\n  $( git describe )\n";[14ddone[15d#+END_SRC[16dAnd here is the output from the above shell script.[17d#+BEGIN_SRC txt git-branch-stautus.txt[18d[19d'a104'[20dYour branch is up to date with 'origin/a104'.[21d  release/v0.0-107-g7e29750[22d[23d'a107'[24dYour branch is up to date with 'origin/a107'.[25d  release/v0.0-110-g8c64e0a[26d[27d'abc'[28dYour branch is up to date with 'origin/abc'.[29d  release/v0.0-75-g0c28b39[30d[31d'develop'[32dYour branch is up to date with 'origin/develop'.[33d  release/v0.0-40-g26c30f9[34d[35d'feature/0006/autoconf-make'[36dYour branch is up to date with 'origin/feature/0006/autoconf-make'.[37d  release/v0.0-34-g813676e[38d[39d'feature/0009/documentation'[40dYour branch is up to date with 'origin/feature/0009/documentation'.[41d  release/v0.0-8-g1fd3640[42d[43d'feature/0010/init'[44dYour branch is up to date with 'origin/feature/0010/init'.[45d  release/v0.0-27-gd470a7b[46d[47d
+M'feature/0011/launchpad-ppa0'[47d
+MYour branch is up to date with 'origin/feature/0011/launchpad-ppa0'.[47d
+M  release/v0.0-100-ga7a332f[47d
+
+M'feature/0012/autoconf-packaging'[47d
+MYour branch is up to date with 'origin/feature/0012/autoconf-packaging'.[47d
+M  release/v0.0-37-gd974ee3[47d
+
+M'feature/0013/teco-macros'[47d
+MYour branch is behind 'origin/feature/0013/teco-macros' by 1 commit, and can be fast-forwarded.[47d
+M  (use "git pull" to update your local branch)[47d
+M  release/v0.0-37-g3b7f2dc[47d
+
+M'feature/0015/package-deb'[47d
+MYour branch is up to date with 'origin/feature/0015/package-deb'.[47d
+M  release/v0.0-12-g26e8c9c[47d
+
+M'feature/0017/ci-lp-a105'[47d
+MYour branch is up to date with 'origin/feature/0017/ci-lp-a105'.[47d
+M  release/v0.0-21-g622b67f[47d
+
+M'feature/0018/debian-merge'[47d
+MYour branch is up to date with 'origin/feature/0018/debian-merge'.[47d
+M  release/v0.0-109-gbc1b3c8[47d
+
+M'master'[47d
+MYour branch is up to date with 'origin/master'.[47d
+M  release/v0.0-2-g92b542b[47d
+
+M'stage/0008/release/v0.0'[47d
+MYour branch is up to date with 'origin/stage/0008/release/v0.0'.[47d
+M  release/v0.0-74-g5c4b615[47d
+
+M'stage/0016/deb'[47d
+MYour branch is up to date with 'origin/stage/0016/deb'.[47d
+M  release/v0.0-74-g2438f89[47d
+
+M'test/a/aclocal'[47d
+M  release/v0.0-31-g34f696c[47d
+
+M'test/b/signing'[47d
+M  release/v0.0-27-g543a2b4[47d
+
+M#+END_SRC[47d
+M** What now[47d
+MThe next candidate for a focus is the branch[47d
+M[[https://github.com/glisze/teco/commits/feature/0013/teco-macros][feature/0013/teco-macros]].[47d
+MThe aim here is to show what works and what needs attention.[47d
+MThis tree has tests that use the teco program in the[47d
+M[[http://ppa.launchpad.net/glisze/ppa0/ubuntu][ppa:glisze/ppa0]] package archive.[47d
+
+MLocally I use the guix teco package; verification of the '''(here teco)''' guix[47d
+Mpackage definition that is on the[47d
+M[[https://github.com/glisze/teco/releases][teco releases]] page.[47d*[?1l>[?1l>[?1l>ex$$
+[47;1H[?1049l[?1l>gunter@s70 /home/share/t/0020/github/glisze/teco.wiki$ exit
+
+Script done on 2018-09-17 08:47:58+01:00
