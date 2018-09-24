@@ -3,7 +3,7 @@
 ** The C sources
 
 These are now looked at in the work branch called
-[[https://github.com/glisze/teco/feature%2F0021%2Fteco-c][feature/0021/teco-c]].
+[[https://github.com/glisze/teco//tree/feature/0021/teco-c][feature/0021/teco-c]].
 This is about dealing with the compiler warnings and error messages from the
 initial build, here.
 
