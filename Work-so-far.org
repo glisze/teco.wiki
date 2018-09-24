@@ -41,7 +41,8 @@ read conveniently (giving the teco interpreter at the ready) with the command
 teco -inspect src/teco.doc
 #+END_SRC
 
-([[https://github.com/glisze/teco/blob/feature/0009/documentation/teco-doc/teco.doc][correction: teco.doc within here]] somewhere)
+(correction: 
+[[https://github.com/glisze/teco/blob/feature/0009/documentation/teco-doc/teco.doc][teco.doc within here]] somewhere)
 
 and the combination of two teco commands 'p' for fetch the next page, and
 'ht' type the whole lot that is currently in the edit buffer. ('h' for '.,z',
