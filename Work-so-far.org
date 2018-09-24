@@ -1,0 +1,59 @@
+* Work so far
+
+** The C sources
+
+These are now looked at in the work branch called
+[[https://github.com/glisze/teco/feature%2F0021%2Fteco-c][feature/0021/teco-c]].
+This is about dealing with the compiler warnings and error messages from the
+initial build, here.
+
+A test program, with a minimal set of instructions has been put into the testsrc
+to find its way into the configuration machinery. This aims to handle the build
+situations around 'curses' and possibly other related and linked facilities like
+'gpm' (a mouse device support). This is relevant, here, because one (automated)
+build attempt failed with hints towards this issue.
+
+'-lncurses -lgmp -lncurses' is suggested elsewhere. A 'circular' dependency issues
+may have to be addressed. Justified to be here, because it falls within the aim
+of this branch.
+
+** The testing frame
+
+Tcl, Expect things are being explored. First impressions are that they will be a
+way forward towards this particular goal. Perl 'prove' and 'TAP' are still the
+candidates to collect the test outcomes.
+
+
+** TEC_INIT
+
+This is seen as having a teco language approach. The relevant teco program is
+currently reviewed. On the initial 'dist-xz' build the teco files from the original
+archive are within the 'modules' folder. This 'branch' of work is closely linked to
+the documentation work. Reconciling the documented configuration flags with the
+teco statements given at startup is happening now, here.
+
+** Documentation
+
+There is a text file, still within the 'src' folder of the teco manual. It is
+read conveniently (giving the teco interpreter at the ready) with the command
+
+#+BEGIN_SRC text
+teco -inspect src/teco.doc
+#+END_SRC
+
+and the combination of two teco commands 'p' for fetch the next page, and
+'ht' type the whole lot that is currently in the edit buffer. ('h' for '.,z',
+'z' for the last, or so character position, here, in this edit buffer)
+
+#+BEGIN_SRC text
+
+ * p <ESC><ESC>
+ * ht <ESC><ESC>
+
+#+END_SRC
+
+or even just
+
+#+BEGIN_SRC text
+ * pht<ESC><ESC>
+#+END_SRC
