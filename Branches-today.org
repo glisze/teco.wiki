@@ -1,98 +1,193 @@
 * Current branches of development
 #+STARTUP: contents hidestars
-#+TITLE: TECO work review
+#+TITLE:  TECO today, Tue, 25 Sep 2018 13:18:00 +0000
+And things are still in progress. There is a view on another shell. But first, a
+list of branches that seem to struggle and keep things under control. Anyhow, they
+are there to facilitate things. Making work more productive. Increasing effectiveness.
+Motivation, a strong element of all these improvments.
 
-One indicator of the current state of work is the following list of branches
-and the output of '''git describe'''. Below is the command that gathers relevant
-information from each branch.
-#+BEGIN_SRC sh 129/git-branch-stautus.sh
-for x in $( git branch | sed s,^[*] *,, );
-do
- echo -e "$( git checkout $x |& sed -e s,^S.*ch ,, )\n  $( git describe )\n";
-done
-#+END_SRC
-And here is the output from the above shell script.
-#+BEGIN_SRC txt 129/git-branch-stautus.txt
+The src/clpars.tes is worked with. It has now a few more lines that aim to configure
+teco to use the unix/linux line definition: anything (from a beginning) to the end
+of a line. The end of the line, in linux/unix is marked by a 'control-J'. Many
+others have the 'carriage return' followed by 'line feed', or 'new line' or '\n'
+at the end of their lines.
 
-'a104'
-Your branch is up to date with 'origin/a104'.
-  release/v0.0-107-g7e29750
+Rumour, also has it that this affects the operation of teco macros. Well, anything
+that uses, say, the 'l' command might get confuses if it does not see it right.
+This is something to check in the teco-c branch.
 
-'a107'
-Your branch is up to date with 'origin/a107'.
-  release/v0.0-110-g8c64e0a
+Next, the clpars.h will be generated and its use verified. For now, these are the
+preparations. This is why this happend in the 'documentation' branch. The product,
+here are some illustrations that show how this issue affects things.
 
-'abc'
-Your branch is up to date with 'origin/abc'.
-  release/v0.0-75-g0c28b39
+The branches, to keep some kind of overview (if not control):
 
-'develop'
-Your branch is up to date with 'origin/develop'.
-  release/v0.0-40-g26c30f9
+#+BEGIN_SRC text
 
-'feature/0006/autoconf-make'
-Your branch is up to date with 'origin/feature/0006/autoconf-make'.
-  release/v0.0-34-g813676e
-
-'feature/0009/documentation'
-Your branch is up to date with 'origin/feature/0009/documentation'.
-  release/v0.0-8-g1fd3640
-
-'feature/0010/init'
-Your branch is up to date with 'origin/feature/0010/init'.
-  release/v0.0-27-gd470a7b
-
-'feature/0011/launchpad-ppa0'
-Your branch is up to date with 'origin/feature/0011/launchpad-ppa0'.
-  release/v0.0-100-ga7a332f
-
-'feature/0012/autoconf-packaging'
-Your branch is up to date with 'origin/feature/0012/autoconf-packaging'.
-  release/v0.0-37-gd974ee3
-
-'feature/0013/teco-macros'
-Your branch is behind 'origin/feature/0013/teco-macros' by 1 commit, and can be fast-forwarded.
-  (use "git pull" to update your local branch)
-  release/v0.0-37-g3b7f2dc
-
-'feature/0015/package-deb'
-Your branch is up to date with 'origin/feature/0015/package-deb'.
-  release/v0.0-12-g26e8c9c
-
-'feature/0017/ci-lp-a105'
-Your branch is up to date with 'origin/feature/0017/ci-lp-a105'.
-  release/v0.0-21-g622b67f
-
-'feature/0018/debian-merge'
-Your branch is up to date with 'origin/feature/0018/debian-merge'.
-  release/v0.0-109-gbc1b3c8
-
-'master'
-Your branch is up to date with 'origin/master'.
-  release/v0.0-2-g92b542b
-
-'stage/0008/release/v0.0'
-Your branch is up to date with 'origin/stage/0008/release/v0.0'.
-  release/v0.0-74-g5c4b615
-
-'stage/0016/deb'
-Your branch is up to date with 'origin/stage/0016/deb'.
-  release/v0.0-74-g2438f89
-
-'test/a/aclocal'
-  release/v0.0-31-g34f696c
-
-'test/b/signing'
-  release/v0.0-27-g543a2b4
-
-#+END_SRC
-** What now
-The next candidate for a focus is the branch
-[[https://github.com/glisze/teco/commits/feature/0013/teco-macros][feature/0013/teco-macros]].
-The aim here is to show what works and what needs attention.
-This tree has tests that use the teco program in the
-[[http://ppa.launchpad.net/glisze/ppa0/ubuntu][ppa:glisze/ppa0]] package archive.
-
-Locally I use the guix teco package; verification of the '''(here teco)''' guix
-package definition that is on the
-[[https://github.com/glisze/teco/releases][teco releases]] page.
+! [master] Update the dist-xz URL
+ ! [develop] ci: more about ourselves
+  ! [stage/0008/release/v0.0] News just in, this is going to be a base...
+   ! [feature/0010/init] clpars.tec: from the documentation branch
+    ! [feature/0009/documentation] init: EZ set, and restore
+     * [feature/0013/teco-macros] ::002::teco: and other conveniences
+      ! [feature/0021/teco-c] teco-c branch: address compiler warnings
+-------
+     *  [feature/0013/teco-macros] ::002::teco: and other conveniences
+     *  [feature/0013/teco-macros^] clean:
+     *  [feature/0013/teco-macros~2] squ.TEC: mung squ.tec b=a
+     *  [feature/0013/teco-macros~3] Stetting the stage with some other commands
+     *  [feature/0013/teco-macros~4] Tcl: preparing for the test
+     *  [feature/0013/teco-macros~5] ci: starting to test the current state
+     *  [feature/0013/teco-macros~6] ci: with ppa:glisze/ppa0
+     *  [feature/0013/teco-macros~7] ci: apt install and run
+     *  [feature/0013/teco-macros~8] ci: is it installed
+     *  [feature/0013/teco-macros~9] [skip ci] test: checking prerequisites, ie deployment products
+     *  [feature/0013/teco-macros~10] test: move inappropriate test
+     *  [feature/0013/teco-macros~11] ci: keep just compiled for todo only
+     *  [feature/0013/teco-macros~12] ci: oops, cannot ls that, now
+     *  [feature/0013/teco-macros~13] ci: check the lp ppa:glisze/ppa teco package
+     *  [feature/0013/teco-macros~14] prove: correcting understanding
+     *  [feature/0013/teco-macros~15] co: correction miscorrections
+     *  [feature/0013/teco-macros~16] prove: being particular
+     *  [feature/0013/teco-macros~17] prove: correct proof
+     *  [feature/0013/teco-macros~18] prove: correction the edits
+     *  [feature/0013/teco-macros~19] prove: towords intendingto improve
+     *  [feature/0013/teco-macros~20] oops: the bf guile example is not a test
+     *  [feature/0013/teco-macros~21] ci: addon.apt.sources.sourceline: 'this'
+     *  [feature/0013/teco-macros~22] ci: less weight to add on
+     *  [feature/0013/teco-macros~23] ci: testing the scheme existence
+     *  [feature/0013/teco-macros~24] ci: more requests
+     *  [feature/0013/teco-macros~25] ci: appearances
+     *  [feature/0013/teco-macros~26] ci: correcting locations
+     *  [feature/0013/teco-macros~27] ci: becoming the system
+     *  [feature/0013/teco-macros~28] [skip ci]: spelling test
+     *  [feature/0013/teco-macros~29] ci: more secure download
+     *  [feature/0013/teco-macros~30] ci: getting set
+     *  [feature/0013/teco-macros~31] test: and choosing correct options
+     *  [feature/0013/teco-macros~32] test: the corrected path
+     *  [feature/0013/teco-macros~33] test: adjusting the plans
+     *  [feature/0013/teco-macros~34] macros: being explicit
+     *  [feature/0013/teco-macros~35] macros: being explicit
+     *  [feature/0013/teco-macros~36] macros: paving the path
+     *  [feature/0013/teco-macros~37] macros: turning towards the right path
+     *  [feature/0013/teco-macros~38] macros: delicates to be in place
+     *  [feature/0013/teco-macros~39] macros: is it installable
+     *  [feature/0013/teco-macros~40] macros: the build and test frame
+     *  [feature/0013/teco-macros~41] test: set the environment for this
+     *  [feature/0013/teco-macros~42] teco: the .tec macros
++    *  [master] Update the dist-xz URL
+   +    [feature/0010/init] clpars.tec: from the documentation branch
+   +    [feature/0010/init^] [skip ci], deploy: towards yet another method
+   +    [feature/0010/init~2] ci: adjusting
+   +    [feature/0010/init~3] ci: true north
+   +    [feature/0010/init~4] ci: spelling
+   +    [feature/0010/init~5] ci: navigations
+   +    [feature/0010/init~6] ci: tcl
+   +    [feature/0010/init~7] ci: what to expect
+   +    [feature/0010/init~8] ci: spelling
+   +    [feature/0010/init~9] ci: the download URL
+   +    [feature/0010/init~10] ci: getting over this, right now!
+   +    [feature/0010/init~11] ci: this is getting...
+   +    [feature/0010/init~12] ci: and another, with hint of the system itself
+   +    [feature/0010/init~13] ci: and another...
+   +    [feature/0010/init~14] ci: having another, educated guess
+   +    [feature/0010/init~15] ci: guess who this is
+   +    [feature/0010/init~16] ci: give tar a hint of what we are
+   +    [feature/0010/init~17] correction: balance quotation marks
+   +    [feature/0010/init~18] ci: permission to execute, delegating to the shell
+   +    [feature/0010/init~19] correction: hmmmm, names, name
+   +    [feature/0010/init~20] ci: Introduce us
+   +    [feature/0010/init~21] ci: to prove this
+   +    [feature/0010/init~22] 0000.t: install the test subject
+   +    [feature/0010/init~23] Update README.md
+   +    [feature/0010/init~24] Talk about particulars
+   +    [feature/0010/init~25] init: prepare testing
+   +    [feature/0010/init~26] test: 256,1EZ to use linux style lines
++  + *  [master^] Link to some recent deployment preview
+    +   [feature/0009/documentation] init: EZ set, and restore
+    +   [feature/0009/documentation^] init: 256,1ez added into clpars.tes
+    +   [feature/0009/documentation~2] init: the file TECO.INI is processes ok
+    +   [feature/0009/documentation~3] doc: the EZ toggles, 0003.tec
+    +   [feature/0009/documentation~4] doc: the command line parser
+    +   [feature/0009/documentation~5] doc: the command line parser
+    +   [feature/0009/documentation~6] doc: from the archive
+    +   [feature/0009/documentation~7] doc: generating the command line processor
+    +   [feature/0009/documentation~8] doc: about usign tecoc
+    +   [feature/0009/documentation~9] doc: documentation
+    +   [feature/0009/documentation~10] doc: towards TECO documentation
+      + [feature/0021/teco-c] teco-c branch: address compiler warnings
+  +   + [stage/0008/release/v0.0] News just in, this is going to be a base...
+  +   + [stage/0008/release/v0.0^] guix: oops, oops, and changes are to be committed
+  +   + [stage/0008/release/v0.0~2] stage: changes for the installation
+  +   + [stage/0008/release/v0.0~3] use: configuration, corrections
+  +   + [stage/0008/release/v0.0~4] [skip ci], admin: what about this
+  +   + [stage/0008/release/v0.0~5] [skip ci], use, admin: use org-mode for this
+  +   + [stage/0008/release/v0.0~6] [skip ci] use: format of the text
+  +   + [stage/0008/release/v0.0~7] [skip ci] using: collect instructions for use
+  +   + [stage/0008/release/v0.0~8] [skip ci] using: towards some initialisation
+  +   + [stage/0008/release/v0.0~9] using: a snippet to do something like the given setup
+  +   + [stage/0008/release/v0.0~10] deploy: with package module (here teco), and deployment
+  +   + [stage/0008/release/v0.0~11] news: say what was done, here
+  -   - [stage/0008/release/v0.0~12] Merge branch 'feature/0006/autoconf-make' into stage/0008/release/v0.0
+  +   + [stage/0008/release/v0.0~12^2] teco: remove control-M smudges
+  +   + [stage/0008/release/v0.0~12^2^] conf: tecoobjectdir, with m4 macro
+  +   + [stage/0008/release/v0.0~12^2~2] m4: approaching configurations for this
+  +   + [stage/0008/release/v0.0~13] ci, guix: deployment
+  +   + [stage/0008/release/v0.0~14] ci: correction of the spelling
+  +   + [stage/0008/release/v0.0~15] ci, guix: move things ./out, correct \*.scm spellings
+  +   + [stage/0008/release/v0.0~16] guix: methods to shape the package into a digestible function
+  +   + [stage/0008/release/v0.0~17] ci: for deployment testing, focused on guix packaging
+  +   + [stage/0008/release/v0.0~18] ci: guix package defintion deployment
+  -   - [stage/0008/release/v0.0~19] Merge branch 'stage/0008/release/v0.0' of https://github.com/glisze/teco into stage/0008/release/v0.0
+  +   + [stage/0008/release/v0.0~19^2] ci: deploy, deploy, deploy
+  +   + [stage/0008/release/v0.0~19^2^] ci: deploy things again
+  +   + [stage/0008/release/v0.0~20] ci: restart, to find what is happending with the dpl thing
+  +   + [stage/0008/release/v0.0~21] ci: and more of the same as before, with corrections
+  +   + [stage/0008/release/v0.0~22] ci: another, skipping about cleanup
+  +   + [stage/0008/release/v0.0~23] ci: and another, tag tag, a no no
+  +   + [stage/0008/release/v0.0~24] ci: tag again, with tagging method corrections
+  +   + [stage/0008/release/v0.0~25] ci: about to tag this, to validate the deployment method
+  +   + [stage/0008/release/v0.0~26] ci: deploy releases, partial, for validation
+  +   + [stage/0008/release/v0.0~27] stage: bootstrap makes news and logs changes
+  +   + [stage/0008/release/v0.0~28] stage: collect previous products to stage this
+ ++   + [develop] ci: more about ourselves
+ ++   + [develop^] autotools: NEWS update, to be compliant_
+ ++   + [develop~2] ci: we want the tags pushed, to get a good git version
+ ++   + [develop~3] ci: last cleanup, towards validation, up to this point
+ ++   + [develop~4] release, prep: tie the ayes
+ ++   + [develop~5] build, local: the maintainer stuff, again...
+ --   - [develop~6] autotools: merging the ci, and local autotooled thing
+ ++   + [stage/0008/release/v0.0~12^2~3] ci: allow pkg-config tinfo to not find, assuming it is packed within ncurses
+ ++   + [stage/0008/release/v0.0~12^2~4] conf: with tinfo module check
+ ++   + [stage/0008/release/v0.0~12^2~5] ci: will it infere about -ltinfo, there
+ ++   + [stage/0008/release/v0.0~12^2~6] autotools: from test/a/aclocal with adjustments, towards...
+ ++   + [stage/0008/release/v0.0~12^2~7] ci: -ltinfo, for this one thing
+ ++   + [stage/0008/release/v0.0~12^2~8] make: silence, as appropriate
+ ++   + [stage/0008/release/v0.0~12^2~9] make: distcheck, Fn/
+ ++   + [stage/0008/release/v0.0~12^2~10] ci: less noise from the maker
+ ++   + [stage/0008/release/v0.0~12^2~11] ci: make distcheck
+ ++   + [stage/0008/release/v0.0~12^2~12] autoconf: PKG_CHECK_MODULES ncurses, -DCURSES, --enable-silent-rules
+ ++   + [stage/0008/release/v0.0~12^2~13] autoconf: PKG_CHECK_MODULES, together with -DCURSES
+ ++   + [stage/0008/release/v0.0~12^2~14] m4: pkg.m4 is aparently needed for AX_WITH_CURSES
+ ++   + [stage/0008/release/v0.0~12^2~15] autoconf: AX_WITH_CURSES from the autoconf-archive
+ ++   + [stage/0008/release/v0.0~12^2~16] boot, conf, make: ci
+ ++   + [stage/0008/release/v0.0~12^2~17] boot, conf, make: for the ci
+ ++   + [stage/0008/release/v0.0~12^2~18] auto: make, this here, on guix, static linkage
+ ++   + [stage/0008/release/v0.0~12^2~19] auto: a start of calling make
+ ++   + [stage/0008/release/v0.0~12^2~20] auto: a start of the exploratory cobble
+ ++   + [stage/0008/release/v0.0~12^2~21] auto: beginning to begin to add ingredients for the recipes
+ ++   + [stage/0008/release/v0.0~12^2~22] auto: begin with the tools
+ ++   + [stage/0008/release/v0.0~12^2~23] m2, tecoc, static: with -lncurses and -ltinfo
+ ++   + [stage/0008/release/v0.0~12^2~24] ci, static: finding them libraries, there too
+ ++   + [stage/0008/release/v0.0~12^2~25] ci: update dependenies, generate some teco thing, make this
+ ++   + [stage/0008/release/v0.0~12^2~26] make makedep: update the dependencies, for here
+ ++   + [stage/0008/release/v0.0~12^2~27] make check: towards this
+ --   - [develop~7] Merge branch 'develop' of https://github.com/glisze/teco into develop
+ --   - [stage/0008/release/v0.0~12^2~28] Merge branch 'feature/0003/tecoc-146-via-ftp' into develop
+ --   - [develop~8] Merge branch 'feature/0003/tecoc-146-via-ftp' into develop
+ ++   + [stage/0008/release/v0.0~12^2~28^2] tecoc-146: zunix.c compiling with GCC on the GNU system
+ ++   + [stage/0008/release/v0.0~12^2~28^2^] Makefile-linux: adapt zunix.c mostly for linux
+ ++   + [stage/0008/release/v0.0~12^2~28^2~2] tecoc-146: make -f Makefile-linux depend, simulating the ed script
+ ++   + [stage/0008/release/v0.0~12^2~28^2~3] tecoc-146: from ftp.ibiblio.org via ftp, rather than http
+ ++   + [develop~9] tecoc-146: from ibiblio's archives
++++++*+ [master~2] Initial commit#+END_SRC
