@@ -13,12 +13,12 @@ others have the 'carriage return' followed by 'line feed', also called 'new line
 or '\n' at the end of their lines.
 
 Rumour has it that this affects the operation of teco macros. Well! anything
-that uses, say, the 'l' command might get confused if it does not see it end of
-the line right. This is something to check in the teco-c branch.
+that uses, say, the 'l' command might get confused if it does not see its end of
+the line marked in right way. This is something to check in the teco-c branch.
 
-Next, the clpars.h will be generated and its use verified. For now, here are the
-preparations. This is why this happens in the 'documentation' branch. The product,
-here are some illustrations that show how the issues affect things.
+Next, the clpars.h will be generated and its use verified. For now, here are
+preparations. This happens in the 'documentation' branch. The product,
+here are illustrations to show how issues affect things.
 
 Selected branches, to keep some kind of overview (if not control):
 
