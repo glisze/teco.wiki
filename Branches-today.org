@@ -2,27 +2,27 @@
 #+STARTUP: contents hidestars
 #+TITLE:  TECO today, Tue, 25 Sep 2018 13:18:00 +0000
 And things are still in progress. There is a view on another shell. But first, a
-list of branches that seem to struggle and keep things under control. Anyhow, they
-are there to facilitate things. Making work more productive. Increasing effectiveness.
-Motivation, a strong element of all these improvments.
+list of branches that struggle to keep things under control. Anyhow, they
+are here to facilitate things. Making work more productive. Increase effectiveness.
+Motivation! a strong element of all these improvements.
 
 The src/clpars.tes is worked with. It has now a few more lines that aim to configure
 teco to use the unix/linux line definition: anything (from a beginning) to the end
 of a line. The end of the line, in linux/unix is marked by a 'control-J'. Many
-others have the 'carriage return' followed by 'line feed', or 'new line' or '\n'
-at the end of their lines.
+others have the 'carriage return' followed by 'line feed', also called 'new line'
+or '\n' at the end of their lines.
 
-Rumour, also has it that this affects the operation of teco macros. Well, anything
-that uses, say, the 'l' command might get confuses if it does not see it right.
-This is something to check in the teco-c branch.
+Rumour has it that this affects the operation of teco macros. Well! anything
+that uses, say, the 'l' command might get confused if it does not see it end of
+the line right. This is something to check in the teco-c branch.
 
-Next, the clpars.h will be generated and its use verified. For now, these are the
-preparations. This is why this happend in the 'documentation' branch. The product,
-here are some illustrations that show how this issue affects things.
+Next, the clpars.h will be generated and its use verified. For now, here are the
+preparations. This is why this happens in the 'documentation' branch. The product,
+here are some illustrations that show how the issues affect things.
 
-The branches, to keep some kind of overview (if not control):
+Selected branches, to keep some kind of overview (if not control):
 
-#+BEGIN_SRC text
+#+BEGIN_SRC git
 
 ! [master] Update the dist-xz URL
  ! [develop] ci: more about ourselves
